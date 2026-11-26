@@ -87,8 +87,8 @@ NeoShell is my answer to that. You can type `rm -r` on anything you want and the
 **Requirements:** JDK 25 and Maven.
 
 ```bash
-git clone https://github.com/abdullahaljubayer-101/neoshell.git
-cd neoshell
+git clone https://github.com/abdullahaljubayer-101/neoshell-terminal-simulator.git
+cd neoshell-terminal-simulator
 mvn clean compile
 java -cp target/classes com.neoshell.Main
 ```
