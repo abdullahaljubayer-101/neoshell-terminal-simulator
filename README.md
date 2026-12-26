@@ -1,147 +1,79 @@
-<div align="center">
-
 # 💻 NeoShell
 
-### Practice terminal commands without the fear of breaking your computer
+A practice terminal for people who are scared of the terminal. Pick Windows, macOS or Linux, type any command you like, and nothing on your real computer changes.
 
-![Java](https://img.shields.io/badge/Java-25-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
-![Swing](https://img.shields.io/badge/GUI-Java%20Swing-5382A1?style=for-the-badge)
-![Maven](https://img.shields.io/badge/Maven-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white)
-![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-blue?style=for-the-badge)
+**🔗 Try it in your browser: https://abdullahaljubayer-101.github.io/neoshell-terminal-simulator/**
 
-![NeoShell OS selector](screenshots/screenshots1.png)
+![Linux terminal in NeoShell](screenshots/linux.png)
 
-</div>
+## ✨ What it can do
 
-**NeoShell** is a desktop terminal simulator built with **Java Swing**. Pick **Windows CMD**, **macOS Zsh** or **Linux Bash**, and you get a terminal that looks and behaves like the real one. The difference is that every command runs inside an **in-memory virtual file system**, so nothing ever touches your actual disk. ⚡
+- 🖥️ **Three terminals**: Windows CMD, macOS Zsh and Linux Bash, each with its own colors, prompt, folders and commands
+- 🗂️ **A pretend file system** that lives only in memory, so even `rm -r` is safe
+- ↪️ **Save output to a file** with `>` and `>>`
+- ⭐ **Pick many files** with `*`, like `cp *.txt Documents`
+- 📝 **A small editor** that works like nano: `nano notes.txt`
+- ⌨️ **Real terminal keys**: Tab finishes names, Up brings back old commands, Ctrl+C cancels the line
+
+| Start screen | Windows CMD | Editor |
+| --- | --- | --- |
+| ![Start screen](screenshots/start.png) | ![Windows terminal](screenshots/windows.png) | ![Editor](screenshots/nano.png) |
+
+## ⌨️ Commands
+
+| What you want | macOS and Linux | Windows |
+| --- | --- | --- |
+| See files | `ls` `ls -l` `ls -a` | `dir` |
+| Change folder | `cd` | `cd` |
+| See where you are | `pwd` | `cd` |
+| Make a folder | `mkdir` `mkdir -p` | `mkdir` |
+| Make an empty file | `touch` | |
+| Read a file | `cat` | `type` |
+| Edit a file | `nano` | `nano` (added for practice) |
+| Copy | `cp` `cp -r` | `copy` |
+| Move or rename | `mv` | `move` |
+| Delete | `rm` `rm -r` `rmdir` | `del` `rmdir /s` |
+| Print text | `echo` | `echo` |
+| User and system | `whoami` `uname` | `whoami` `ver` |
+| Clear, help, leave | `clear` `help` `exit` | `cls` `help` `exit` |
+
+Pipes (`|`) and running two commands on one line (`&&`) don't work yet. NeoShell tells you so when you try.
+
+## 🚀 Run it on your computer
+
+You need [Java](https://adoptium.net) 17 or newer and [Maven](https://maven.apache.org).
+
+```bash
+mvn package
+java -jar target/neoshell.jar
+```
+
+Or open the folder in IntelliJ IDEA and run `Main.java`.
+
+## 📁 Where things are
+
+| Place | What is there |
+| --- | --- |
+| `src/main/java/com/neoshell/shell/` | The commands and the pretend file system |
+| `src/main/java/com/neoshell/ui/` | The windows: start screen, terminal and editor |
+| `src/test/` | Tests for the commands |
+| `web/` | The page for the browser demo |
+
+A typed line goes to `CommandEngine`. It asks `WindowsShell` or `UnixShell` to run it, they work on `VirtualFileSystem`, and the window only shows the result.
+
+## 🧰 Built with
+
+Java, Swing, Maven and JUnit. The browser demo is the same Java app, running with [CheerpJ](https://cheerpj.com).
+
+## 👥 Team
+
+- **Abdullah Al Jubayer** (team leader)
+- **Nazmul Huda Ashik**
+
+## 📄 License
+
+[MIT](LICENSE)
 
 ---
 
-## 🤔 Why I built it
-
-A lot of beginners avoid the terminal because they're scared of typing the wrong thing: deleting files, messing up permissions or breaking the system. Setting up a virtual machine just to learn `cd` and `mkdir` feels like overkill.
-
-NeoShell is my answer to that. You can type `rm -r` on anything you want and the worst that happens is a fake folder disappears. Make mistakes, experiment, learn. 🧪
-
-## ✨ Features
-
-- 🖥️ **3 OS modes**: Windows CMD, macOS Zsh and Linux Bash, each with its own prompt and command set
-- 🗂️ **Virtual file system**: real folders and files, all kept in memory
-- ↪️ **Redirection**: `>` to write and `>>` to append output to a file
-- 📝 **nano-style editor**: `nano notes.txt` opens a built-in editor (`Ctrl+S` to save, `Ctrl+X` to exit)
-- ⏪ **Command history** with the ↑ and ↓ keys
-- 🎨 **Colored output**: green prompts, white output, red errors
-- 🌙 Clean dark terminal UI
-- 🔌 Works completely **offline**: no accounts, no tracking
-
-## 📸 Screenshots
-
-| macOS mode + `help` | Built-in nano editor |
-| :---: | :---: |
-| ![macOS terminal](screenshots/screenshots2.png) | ![nano editor](screenshots/screenshots3.png) |
-
-## ⌨️ Supported commands
-
-<table>
-<tr><th>🐧 Linux / 🍎 macOS</th><th>🪟 Windows CMD</th></tr>
-<tr valign="top"><td>
-
-| Command | What it does |
-| --- | --- |
-| `ls [-l]` | List directory contents |
-| `cd <path>` | Change directory |
-| `pwd` | Print working directory |
-| `mkdir <dir>` | Create a directory |
-| `touch <file>` | Create an empty file |
-| `cat <file>` | Show file contents |
-| `cp <src> <dest>` | Copy a file |
-| `mv <src> <dest>` | Move or rename |
-| `rm [-r] <path>` | Remove a file or folder |
-| `echo <msg> [> file]` | Print or write to a file |
-| `nano <file>` | Open the editor |
-| `whoami` · `uname` | User and OS name |
-| `clear` · `help` · `exit` | The usual |
-
-</td><td>
-
-| Command | What it does |
-| --- | --- |
-| `dir` | List directory contents |
-| `cd <path>` | Change directory |
-| `mkdir <dir>` | Create a directory |
-| `type <file>` | Show file contents |
-| `copy <src> <dest>` | Copy a file |
-| `move <src> <dest>` | Move or rename |
-| `del <file>` | Delete a file |
-| `rmdir <dir>` | Remove a directory |
-| `echo <msg> [> file]` | Print or write to a file |
-| `nano <file>` | Open the editor |
-| `whoami` · `ver` | User and version |
-| `cls` · `help` · `exit` | The usual |
-
-</td></tr>
-</table>
-
-## 🚀 Getting started
-
-**Requirements:** JDK 25 and Maven.
-
-```bash
-git clone https://github.com/abdullahaljubayer-101/neoshell-terminal-simulator.git
-cd neoshell-terminal-simulator
-mvn clean compile
-java -cp target/classes com.neoshell.Main
-```
-
-Or open the project in **IntelliJ IDEA** and run `Main.java`.
-
-### First steps
-
-1. Choose **Windows**, **macOS** or **Linux** on the start screen.
-2. Type `help` to see what you can do.
-3. Try something like this:
-
-```bash
-mkdir playground
-cd playground
-echo "Hello World!" > hello.txt
-cat hello.txt
-nano hello.txt
-```
-
-## 🏗️ How it's built
-
-```text
-src/main/java/com/neoshell/
-├── Main.java                   # Entry point
-├── model/
-│   └── OSType.java             # WINDOWS, MAC, LINUX
-├── backend/
-│   ├── CommandEngine.java      # Parses and runs every command
-│   ├── CommandResult.java      # What a command returns to the UI
-│   └── VirtualFileSystem.java  # The in-memory file system
-└── ui/
-    ├── OSSelectorDialog.java   # OS picker on launch
-    ├── MainWindow.java         # The terminal window
-    └── NanoEditorPanel.java    # The nano-style editor
-```
-
-The UI never touches real files. It sends the typed line to `CommandEngine`, which works only on `VirtualFileSystem` and returns a `CommandResult` for the window to print. Keeping those layers separate made it easy to support three different "operating systems" with one engine.
-
-## 🛠️ Tech stack
-
-`Java 25` · `Java Swing` · `Maven` · `IntelliJ IDEA`
-
-## 🤝 Contributing
-
-Ideas for new commands or UI improvements are welcome. Fork the repo, create a branch, and open a pull request. 🙌
-
----
-
-<div align="center">
-
-**Stop being afraid of the terminal. Start practicing with NeoShell.** 💚
-
-Made by **Abdullah Al Jubayer** · [GitHub](https://github.com/abdullahaljubayer-101) · [Portfolio](https://abdullahaljubayer.com)
-
-</div>
+Made by **Abdullah Al Jubayer** and team · [GitHub](https://github.com/abdullahaljubayer-101) · [Portfolio](https://abdullahaljubayer.com)

@@ -39,3 +39,6 @@ build/
 .DS_Store
 # IntelliJ IDEA
 .idea/
+
+# Browser demo
+dist/

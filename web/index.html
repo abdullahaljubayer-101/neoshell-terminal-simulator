@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NeoShell: a safe terminal to practice in</title>
+    <meta name="description" content="Practice Windows CMD, macOS Zsh and Linux Bash commands in your browser without touching your real files." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23300a24'/><path d='M8 10l6 6-6 6M17 23h8' fill='none' stroke='%238ae234' stroke-width='3'/></svg>" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cjrtnc.leaningtech.com/5.1/loader.js"></script>
+    <script type="module" src="demo.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>NeoShell</h1>
+      <p>A practice terminal. Type any command you like, even <code>rm -r</code>. Your real files are never touched.</p>
+
+      <p id="status" role="status">Starting Java. The first load can take up to a minute.</p>
+      <div class="scroll"><div id="app"></div></div>
+
+      <section>
+        <h2>Try this first</h2>
+        <div class="tables">
+          <table>
+            <caption>macOS and Linux</caption>
+            <tbody>
+              <tr><td><code>ls</code></td><td>See what is here</td></tr>
+              <tr><td><code>mkdir playground</code></td><td>Make a folder</td></tr>
+              <tr><td><code>cd playground</code></td><td>Go inside it</td></tr>
+              <tr><td><code>echo Hello &gt; hello.txt</code></td><td>Write a file</td></tr>
+              <tr><td><code>cat hello.txt</code></td><td>Read it</td></tr>
+              <tr><td><code>cd ..</code></td><td>Go back up</td></tr>
+              <tr><td><code>rm -r playground</code></td><td>Delete everything in it</td></tr>
+            </tbody>
+          </table>
+          <table>
+            <caption>Windows</caption>
+            <tbody>
+              <tr><td><code>dir</code></td><td>See what is here</td></tr>
+              <tr><td><code>mkdir playground</code></td><td>Make a folder</td></tr>
+              <tr><td><code>cd playground</code></td><td>Go inside it</td></tr>
+              <tr><td><code>echo Hello &gt; hello.txt</code></td><td>Write a file</td></tr>
+              <tr><td><code>type hello.txt</code></td><td>Read it</td></tr>
+              <tr><td><code>cd ..</code></td><td>Go back up</td></tr>
+              <tr><td><code>rmdir /s playground</code></td><td>Delete everything in it</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Type <code>help</code> for every command and <code>exit</code> to pick another system. The demo needs a real keyboard, so it works best on a computer.</p>
+      </section>
+
+      <footer>
+        This is the real Java Swing app running in your browser.
+        <a href="https://github.com/abdullahaljubayer-101/neoshell-terminal-simulator">See the code on GitHub</a>
+        · Built with <a href="https://cheerpj.com">CheerpJ</a>
+      </footer>
+    </main>
+  </body>
+</html>

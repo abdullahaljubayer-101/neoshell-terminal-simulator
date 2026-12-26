@@ -1,34 +1,20 @@
 package com.neoshell;
 
-import com.neoshell.model.OSType;
-import com.neoshell.ui.MainWindow;
-import com.neoshell.ui.OSSelectorDialog;
+import com.neoshell.ui.StartScreen;
 
-import javax.swing.*;
+import javax.swing.SwingUtilities;
+import javax.swing.UIManager;
 
 public class Main {
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
-
-            // Set look and feel to system default
+            // The same plain look everywhere, because NeoShell draws its own colors.
             try {
-                UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
-            } catch (Exception ignored) {}
-
-            // Step 1 — Show OS selector dialog
-            OSSelectorDialog selector = new OSSelectorDialog(null);
-            selector.setVisible(true);
-
-            // Step 2 — Get user's choice
-            OSType chosen = selector.getSelectedOS();
-
-            // If user closed the dialog without choosing, exit
-            if (chosen == null) {
-                System.exit(0);
+                UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());
+            } catch (Exception e) {
+                System.err.println("Using the default look: " + e.getMessage());
             }
-
-            // Step 3 — Open the main terminal window
-            new MainWindow(chosen);
+            new StartScreen().setVisible(true);
         });
     }
 }
